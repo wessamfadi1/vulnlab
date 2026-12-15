@@ -18,8 +18,21 @@ for authorized web application testing and reporting.
 
 ## Run locally
 
-**[Follow the full setup guide](docs/LOCAL_SETUP.md)** for PowerShell and
-Bash commands, password setup, startup checks and troubleshooting.
+**[Download vulnlab.7z](https://github.com/wessamfadi1/vulnlab/raw/refs/heads/main/vulnlab.7z)** and choose the guide for your computer. Both platforms use the same archive. Git is optional.
+
+| Platform | What to use | Instructions |
+| --- | --- | --- |
+| Linux | Docker Engine, Compose plugin and 7-Zip | [Linux setup](docs/LOCAL_SETUP.md#linux) |
+| Windows | Docker Desktop with WSL 2 and Linux containers, plus 7-Zip | [Windows setup](docs/LOCAL_SETUP.md#windows) |
+
+Extract the archive into a new folder. Open the inner `vulnlab` folder containing
+`docker-compose.yml`. Follow the guide to create your own database and browser
+passwords before starting Docker Compose. The guide is also inside the archive
+at `docs/LOCAL_SETUP.md`.
+
+### Git alternative
+
+If you prefer Git, skip the archive and follow these steps.
 
 1. Start Docker and verify that `docker compose version` works.
 2. Clone the project and enter the project folder.

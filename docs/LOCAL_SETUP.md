@@ -4,21 +4,65 @@ Each teammate should use a separate copy on their own computer. The public
 project runs PHP and Apache in the `web` container and MariaDB in `db`.
 Keep the port bound to `127.0.0.1` and use disposable lab passwords.
 
-## 1. Check your tools
+## 1. Choose your operating system
 
-Start Docker Desktop on Windows or macOS, or start Docker Engine with the
-Compose plugin on Linux. Open PowerShell or a terminal and run these checks.
+Download [vulnlab.7z](https://github.com/wessamfadi1/vulnlab/raw/refs/heads/main/vulnlab.7z)
+and follow **one** of the two paths below. Both use the same archive.
+You can skip the download if you prefer [Git](#2-clone-with-git-instead).
+If you've already extracted the archive, open the folder containing
+`docker-compose.yml` and skip the extraction commands.
 
-```sh
-git --version
+The archive contains the public source and guides. It excludes the answer key,
+the original browser password file and the backup credentials. You'll create
+your own passwords in steps 3 and 4. Never extract over an existing project.
+
+### Linux
+
+Install [Docker Engine](https://docs.docker.com/engine/install/) and the
+[Compose plugin](https://docs.docker.com/compose/install/linux/) for your
+distribution. Install [7-Zip](https://www.7-zip.org/download.html) if needed.
+Start Docker, then open a terminal. These commands assume the download is
+in `~/Downloads` and the destination folder is new.
+
+```bash
 docker info
+docker compose version
+mkdir "$HOME/acme-lab" && cd "$HOME/acme-lab"
+7zz x "$HOME/Downloads/vulnlab.7z"
+cd vulnlab
+ls -a
+```
+
+If your package provides `7z`, use `7z x` in place of `7zz x`. Keep the
+folder structure intact. Check that you see `docker-compose.yml`, `db`,
+`docker` and `src`. Continue with [step 3](#3-set-the-database-password).
+
+### Windows
+
+1. Install [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+   Use the WSL 2 backend with **Linux containers**. Start Docker Desktop
+   and wait for the engine to be ready.
+2. Install [7-Zip](https://www.7-zip.org/download.html). In File Explorer,
+   right-click `vulnlab.7z`, choose **7-Zip → Extract files…**, and select
+   a new, empty folder. The archive already contains a `vulnlab` folder.
+3. Open the extracted folder containing `docker-compose.yml`. Right-click
+   an empty area and choose **Open in Terminal**. Use PowerShell.
+4. Check the folder and Docker before continuing.
+
+```powershell
+Get-ChildItem -Force
+docker info --format '{{.OSType}}'
 docker compose version
 ```
 
-If Docker cannot reach the daemon, wait for Docker to finish starting.
-You only need Git and Docker with Compose for the steps below.
+The Docker command should print `linux`. If it prints `windows`, switch
+Docker Desktop to Linux containers. If the engine is unreachable, wait for
+Docker Desktop to finish starting. Continue with [step 3](#3-set-the-database-password).
 
-## 2. Get a clean copy
+## 2. Clone with Git instead
+
+Skip this section if you extracted the archive. With Docker and Git installed,
+run these commands in Bash or PowerShell from a folder where you want a new copy.
 
 ```sh
 git clone https://github.com/wessamfadi1/vulnlab.git
@@ -26,6 +70,7 @@ cd vulnlab
 ```
 
 If you already cloned the public repository, open its folder instead.
+The clone contains the source directly, so leave the included archive closed.
 Run all remaining commands from the folder containing `docker-compose.yml`.
 
 ## 3. Set the database password
@@ -41,6 +86,10 @@ LAB_DB_PASSWORD=REPLACE_WITH_YOUR_RANDOM_VALUE
 
 Compose passes this value to both services. You won't enter it in the browser.
 Keep the same value while reusing an existing database.
+
+On Linux, you can create the file with `nano .env`. In Windows PowerShell,
+use `notepad .env` and select **All files** when saving. Keep the filename
+exactly `.env`.
 
 ## 4. Create the browser login
 
