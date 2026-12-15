@@ -1,0 +1,8 @@
+# Local docker volumes
+
+.env
+docker/.htpasswd
+src/backup/
+ANSWER_KEY.md
+src/uploads/*
+!src/uploads/.gitkeep

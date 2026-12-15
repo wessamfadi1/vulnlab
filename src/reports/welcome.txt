@@ -1,0 +1,4 @@
+Weekly Status Report — Acme Portal
+-----------------------------------
+This is a sample report file. Nothing sensitive here.
+Try requesting other filenames via the "file" parameter...
