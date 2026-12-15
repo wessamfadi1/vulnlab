@@ -5,7 +5,7 @@ project runs PHP and Apache in the `web` container and MariaDB in `db`.
 Keep the port bound to `127.0.0.1` and use disposable lab passwords.
 
 The team tested the lab on **Windows 11 and Linux**. See the
-[test results](#test-results) for platform differences and the Linux build workaround.
+[test results](#test-results) for platform details and test coverage.
 
 ## 1. Choose your operating system
 
@@ -167,38 +167,51 @@ if you need to keep your work.
 
 ## Test results
 
-**Latest archive check.** All 28 files in [vulnlab.7z at a19ed08](https://github.com/wessamfadi1/vulnlab/blob/a19ed08/vulnlab.7z)
-matched the repository. Docker Desktop on Windows 11 ran Linux containers
-on WSL 2 (x86-64). The original Dockerfile built with `docker compose build --no-cache`.
-Docker reused the PHP base image, rebuilt the application layers and served
-the portal on `127.0.0.1:8080`. Both database drivers and the authentication
-and session checks passed before and after stopping and starting the services.
+The Debian cloud run passed **13 of 13 checks**. Both platforms used the
+original Dockerfile and Compose configuration on `127.0.0.1:8080`.
 
-**Standalone Linux status.** The Ubuntu 24.04 runner could not start, so
-the latest archive has no standalone Linux result. The Linux column below
-records the earlier run with a modified build and a local Apache fix.
-
-| Check | Windows 11 with Docker Desktop and WSL 2 | Standalone Linux (earlier run) |
+| Check | Debian GNU/Linux 13 | Windows 11 with WSL 2 |
 | --- | --- | --- |
-| Archive integrity | All 28 files matched GitHub | All 28 files matched GitHub |
-| Compose configuration | Passed | Passed |
-| Original Dockerfile | Built unchanged on port 8080 | Unverified after the host ran out of disk space |
-| MariaDB initialization and PHP connection | Passed with mysqli and PDO | Passed with the modified build |
-| Missing browser credentials | Apache returned `401` with a Basic challenge | Apache returned `401` after the fix |
-| Incorrect browser password | Apache returned `401` | Unverified |
-| Valid browser credentials | Portal login page returned `200` after a redirect | Portal login page loaded after the fix |
-| Portal account and session | Sign-in and dashboard passed. After logout, the dashboard redirected to login. | Unverified |
-| Container stop and start | Passed, including repeat authentication checks | Passed |
+| Archive integrity | All 28 files extracted | All 28 files matched the tested commit |
+| Compose configuration | Valid | Valid |
+| Original Dockerfile | Built with `--no-cache` | Built with `--no-cache` |
+| MariaDB initialization | Healthy | Healthy |
+| PHP database connection | mysqli and PDO passed | mysqli and PDO passed |
+| Missing browser credentials | `401 Unauthorized` | `401 Unauthorized` |
+| Incorrect browser password | `401 Unauthorized` | `401 Unauthorized` |
+| Valid browser credentials | Login page returned `200` | Login page returned `200` after redirect |
+| Portal sign-in | Redirected to dashboard | Redirected to dashboard |
+| Authenticated pages | All five returned `200` | Dashboard loaded. Six additional pages passed in an earlier run. |
+| Logout | Dashboard redirected to login | Dashboard redirected to login |
+| Stop and start | Both services restarted | Both services restarted |
+| Authentication after restart | Repeat checks passed | Repeat checks passed |
 
-**Windows test scope.** The test sent HTTP requests to the local web server
-to verify the browser password challenge and responses. It did not exercise
-the browser's graphical password dialog. In the [earlier Windows test](https://github.com/wessamfadi1/vulnlab/commit/ab6553c), six additional signed-in pages
-returned `200` without visible PHP errors. This checks page loading only.
+### Linux cloud environment
 
-**Linux build workaround.** The test machine ran out of space during the
-original build. Testing continued with a flattened PHP base image, combined
-build steps and a different localhost port. These changes applied only to
-the Linux test environment.
+The team tested [the archive at 9df9961](https://github.com/wessamfadi1/vulnlab/blob/9df9961/vulnlab.7z)
+on Debian GNU/Linux 13 with kernel 6.18.64 (x86-64). An isolated Alpine Linux
+3.25.0 environment ran rootless Docker Engine 29.10.2 and Compose 5.8.1.
+Temporary storage with `overlay2` resolved the earlier disk space issue.
+The test required no changes to the project or port. Standalone Ubuntu
+remains unverified.
+
+A temporary account loaded the dashboard, user profile, feedback, avatar
+upload and product search pages. The test covered page loads only.
+Feature-specific submissions were outside its scope.
+
+### Windows environment
+
+Docker Desktop ran Linux containers on WSL 2 (x86-64) using
+[the archive at a19ed08](https://github.com/wessamfadi1/vulnlab/blob/a19ed08/vulnlab.7z).
+HTTP requests verified the password challenge and responses. The graphical
+browser prompt was outside the test scope. The [earlier Windows run](https://github.com/wessamfadi1/vulnlab/commit/ab6553c)
+also checked six signed-in pages for successful responses and visible PHP errors.
+
+### Archive contents
+
+Both runs used the same archive. The copy at `9df9961` contained older versions
+of `README.md` and `docs/LOCAL_SETUP.md`. The refreshed archive updates those
+two documents and preserves the other 26 files byte for byte.
 
 **Why older copies need an update.** On the first Linux run, Apache allowed
 access without a password. Removing `Require all granted` from the web root

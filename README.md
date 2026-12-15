@@ -18,19 +18,16 @@ for authorized web application testing and reporting.
 
 ## Tested on Windows and Linux
 
-Both platforms passed the database, portal login page and container restart
-checks. With the Apache fix in place, both returned `401 Unauthorized` when
-credentials were missing and loaded the portal with valid credentials.
+The original Dockerfile and Compose configuration worked on **Windows 11
+with Docker Desktop and WSL 2** and on **Debian GNU/Linux 13 with rootless
+Docker**. Both builds used `docker compose build --no-cache` and served
+the portal at `127.0.0.1:8080`.
 
-- **Windows 11 with WSL 2** passed a fresh Linux container build of
-  [archive a19ed08](https://github.com/wessamfadi1/vulnlab/blob/a19ed08/vulnlab.7z)
-  using the original Dockerfile and port 8080. Database and authentication
-  checks passed before and after restart.
-- **Standalone Linux** passed the earlier runtime checks with a modified
-  build. The latest Ubuntu job could not start, so the original Dockerfile
-  remains unverified on a standalone Linux host.
+The Debian cloud test passed **all 13 checks**, including database access,
+password protection, sign-in, logout and authentication after restart.
+Standalone Ubuntu remains unverified.
 
-[See the full test results and limitations](docs/LOCAL_SETUP.md#test-results).
+[See the results and test environments](docs/LOCAL_SETUP.md#test-results).
 
 ## Run locally
 
