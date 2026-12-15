@@ -77,7 +77,6 @@ Keep both password files and the built web image private.
 ## Project resources
 
 - [Hardening guide](HARDENING.md)
-- [Report guide](REPORT_GUIDE.md)
 
 The public edition omits the answer key and backup configuration files.
 Exercises that depend on those backups are unavailable.

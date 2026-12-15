@@ -209,9 +209,9 @@ also checked six signed-in pages for successful responses and visible PHP errors
 
 ### Archive contents
 
-Both runs used the same archive. The copy at `9df9961` contained older versions
-of `README.md` and `docs/LOCAL_SETUP.md`. The refreshed archive updates those
-two documents and preserves the other 26 files byte for byte.
+The current archive contains 27 files. The test results above refer to the
+earlier 28-file archive. The application, Docker configuration and database
+schema are unchanged.
 
 **Why older copies need an update.** On the first Linux run, Apache allowed
 access without a password. Removing `Require all granted` from the web root
