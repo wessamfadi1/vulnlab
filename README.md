@@ -2,7 +2,7 @@
 
 ##  project team
 
-1. Wessam Al-Shatrat
+1. Wessam Al-Shatarat
 2. Tamer Ali
 3. Saif Khataybeh
 4. Ahmad Mustafa
