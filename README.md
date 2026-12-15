@@ -1,21 +1,57 @@
-# VulnLab — Acme Portal (deliberately vulnerable web app)
+# VulnLab — Acme Portal
 
-A small PHP/MariaDB web application built **for an authorized web-application
-penetration-testing assignment**. It intentionally contains a planted chain of
-vulnerabilities so a team can run a full engagement against their own copy and
-write it up. Same category as DVWA / OWASP Juice Shop / WebGoat.
+## MASAR project team
 
-> ⚠️ **Use on your own lab only.** This app contains real, exploitable flaws
-> including remote code execution. Never expose it unauthenticated on the public
-> internet.
+1. Wessam Al-Shatrat
+2. Tamer Ali
+3. Saif Khataybeh
+4. Ahmad Mustafa
+
+## About the project
+
+We built Acme Portal for our MASAR Training Program group project. The
+application uses PHP and MariaDB to give each teammate a local environment
+for authorized web application testing and reporting.
+
+> **Local use only.** This application contains deliberate vulnerabilities.
+> Keep it on your own computer and never expose it to the internet.
 
 ## Run locally
 
-1. Install Docker Compose and the Apache htpasswd utility.
-2. Create a local `.env` file in the project root with `LAB_DB_PASSWORD=` followed by a unique random password.
-3. Run `htpasswd -cB docker/.htpasswd team` and choose a separate password for the browser prompt.
-4. Run `docker compose up --build` and open http://localhost:8080/. Enter `team` and your local password.
+**[Follow the full setup guide](docs/LOCAL_SETUP.md)** for PowerShell and
+Bash commands, password setup, startup checks and troubleshooting.
 
-The web service binds to the loopback interface. Keep the lab isolated. Never publish the built image because it includes your local password hash.
+1. Start Docker and verify that `docker compose version` works.
+2. Clone the project and enter the project folder.
 
-This public edition omits the answer key and backup configuration files. Exercises that rely on those backups are unavailable. See [Hardening](HARDENING.md) and [Report guide](REPORT_GUIDE.md).
+   ```sh
+   git clone https://github.com/wessamfadi1/vulnlab.git
+   cd vulnlab
+   ```
+
+3. Create a file named `.env` beside `docker-compose.yml`. Set
+   `LAB_DB_PASSWORD` to a unique random value using the [database setup instructions](docs/LOCAL_SETUP.md#3-set-the-database-password).
+4. Run `htpasswd -cB docker/.htpasswd team` once to create a separate
+   browser password. If you don't have `htpasswd`, use the
+   [Docker alternative](docs/LOCAL_SETUP.md#4-create-the-browser-login).
+5. Build the lab and check both services.
+
+   ```sh
+   docker compose up -d --build
+   docker compose ps
+   ```
+
+6. Once `db` is healthy and `web` is running, open
+   [Acme Portal](http://127.0.0.1:8080/). Sign in as `team` with the
+   password from step 4. The portal login page should appear.
+
+Run `docker compose stop` when finished and `docker compose start` to resume.
+Keep both password files and the built web image private.
+
+## Project resources
+
+- [Hardening guide](HARDENING.md)
+- [Report guide](REPORT_GUIDE.md)
+
+The public edition omits the answer key and backup configuration files.
+Exercises that depend on those backups are unavailable.
