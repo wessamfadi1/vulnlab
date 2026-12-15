@@ -4,6 +4,9 @@ Each teammate should use a separate copy on their own computer. The public
 project runs PHP and Apache in the `web` container and MariaDB in `db`.
 Keep the port bound to `127.0.0.1` and use disposable lab passwords.
 
+The team tested the lab on **Windows 11 and Linux**. See the
+[test results](#test-results) for platform differences and the Linux build workaround.
+
 ## 1. Choose your operating system
 
 Download [vulnlab.7z](https://github.com/wessamfadi1/vulnlab/raw/refs/heads/main/vulnlab.7z)
@@ -161,6 +164,39 @@ the web service is reachable. The portal has its own application accounts.
 Run `docker compose stop` when finished. Use `docker compose start` to
 resume the same containers and database. Avoid removing the containers
 if you need to keep your work.
+
+## Test results
+
+The Windows test used the corrected archive from [commit ab6553c](https://github.com/wessamfadi1/vulnlab/commit/ab6553c).
+The Linux test used the earlier archive and verified the Apache correction
+locally. “Unverified” means the test did not establish a result for that platform.
+
+| Check | Windows 11 with Docker Desktop and WSL 2 | Linux |
+| --- | --- | --- |
+| Archive integrity | All 28 files matched GitHub | All 28 files matched GitHub |
+| Compose configuration | Passed | Passed |
+| Original Dockerfile | Built unchanged on port 8080 | Unverified after the host ran out of disk space |
+| MariaDB initialization and PHP connection | Passed with mysqli and PDO | Passed with the modified build |
+| Missing browser credentials | Apache returned `401` with a Basic challenge | Apache returned `401` after the fix |
+| Incorrect browser password | Apache returned `401` | Unverified |
+| Valid browser credentials | Portal login page returned `200` after a redirect | Portal login page loaded after the fix |
+| Portal account and session | Sign-in and dashboard passed. After logout, the dashboard redirected to login. | Unverified |
+| Container stop and start | Passed, including repeat authentication checks | Passed |
+
+**Windows test scope.** The test sent HTTP requests to the local web server
+to verify the browser password challenge and responses. It did not exercise
+the browser's graphical password dialog. Six additional signed-in pages
+returned `200` without visible PHP errors. This checks page loading only.
+
+**Linux build workaround.** The test machine ran out of space during the
+original build. Testing continued with a flattened PHP base image, combined
+build steps and a different localhost port. These changes applied only to
+the Linux test environment.
+
+**Why older copies need an update.** On the first Linux run, Apache allowed
+access without a password. Removing `Require all granted` from the web root
+configuration corrected the issue. If you have an older copy, follow the
+[rebuild instructions](#5-start-and-verify) and [check the password challenge](#verify-the-browser-password).
 
 ## Troubleshooting
 

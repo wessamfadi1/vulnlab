@@ -16,6 +16,19 @@ for authorized web application testing and reporting.
 > **Local use only.** This application contains deliberate vulnerabilities.
 > Keep it on your own computer and never expose it to the internet.
 
+## Tested on Windows and Linux
+
+Both platforms passed the database, portal login page and container restart
+checks. With the Apache fix in place, both returned `401 Unauthorized` when
+credentials were missing and loaded the portal with valid credentials.
+
+- **Windows 11** ran the published Dockerfile unchanged using Docker Desktop
+  with WSL 2. The portal also passed sign-in, dashboard and logout checks.
+- **Linux** passed the runtime checks with a modified build after the test
+  machine ran out of disk space. The original build remains unverified on Linux.
+
+[See the full test results and limitations](docs/LOCAL_SETUP.md#test-results).
+
 ## Run locally
 
 **[Download vulnlab.7z](https://github.com/wessamfadi1/vulnlab/raw/refs/heads/main/vulnlab.7z)** and choose the guide for your computer. Both platforms use the same archive. Git is optional.
