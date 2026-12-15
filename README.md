@@ -22,10 +22,13 @@ Both platforms passed the database, portal login page and container restart
 checks. With the Apache fix in place, both returned `401 Unauthorized` when
 credentials were missing and loaded the portal with valid credentials.
 
-- **Windows 11** ran the published Dockerfile unchanged using Docker Desktop
-  with WSL 2. The portal also passed sign-in, dashboard and logout checks.
-- **Linux** passed the runtime checks with a modified build after the test
-  machine ran out of disk space. The original build remains unverified on Linux.
+- **Windows 11 with WSL 2** passed a fresh Linux container build of
+  [archive a19ed08](https://github.com/wessamfadi1/vulnlab/blob/a19ed08/vulnlab.7z)
+  using the original Dockerfile and port 8080. Database and authentication
+  checks passed before and after restart.
+- **Standalone Linux** passed the earlier runtime checks with a modified
+  build. The latest Ubuntu job could not start, so the original Dockerfile
+  remains unverified on a standalone Linux host.
 
 [See the full test results and limitations](docs/LOCAL_SETUP.md#test-results).
 

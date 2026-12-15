@@ -167,11 +167,18 @@ if you need to keep your work.
 
 ## Test results
 
-The Windows test used the corrected archive from [commit ab6553c](https://github.com/wessamfadi1/vulnlab/commit/ab6553c).
-The Linux test used the earlier archive and verified the Apache correction
-locally. “Unverified” means the test did not establish a result for that platform.
+**Latest archive check.** All 28 files in [vulnlab.7z at a19ed08](https://github.com/wessamfadi1/vulnlab/blob/a19ed08/vulnlab.7z)
+matched the repository. Docker Desktop on Windows 11 ran Linux containers
+on WSL 2 (x86-64). The original Dockerfile built with `docker compose build --no-cache`.
+Docker reused the PHP base image, rebuilt the application layers and served
+the portal on `127.0.0.1:8080`. Both database drivers and the authentication
+and session checks passed before and after stopping and starting the services.
 
-| Check | Windows 11 with Docker Desktop and WSL 2 | Linux |
+**Standalone Linux status.** The Ubuntu 24.04 runner could not start, so
+the latest archive has no standalone Linux result. The Linux column below
+records the earlier run with a modified build and a local Apache fix.
+
+| Check | Windows 11 with Docker Desktop and WSL 2 | Standalone Linux (earlier run) |
 | --- | --- | --- |
 | Archive integrity | All 28 files matched GitHub | All 28 files matched GitHub |
 | Compose configuration | Passed | Passed |
@@ -185,7 +192,7 @@ locally. “Unverified” means the test did not establish a result for that pla
 
 **Windows test scope.** The test sent HTTP requests to the local web server
 to verify the browser password challenge and responses. It did not exercise
-the browser's graphical password dialog. Six additional signed-in pages
+the browser's graphical password dialog. In the [earlier Windows test](https://github.com/wessamfadi1/vulnlab/commit/ab6553c), six additional signed-in pages
 returned `200` without visible PHP errors. This checks page loading only.
 
 **Linux build workaround.** The test machine ran out of space during the
