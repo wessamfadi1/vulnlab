@@ -1,6 +1,6 @@
 # VulnLab — Acme Portal
 
-## MASAR project team
+##  project team
 
 1. Wessam Al-Shatrat
 2. Tamer Ali
