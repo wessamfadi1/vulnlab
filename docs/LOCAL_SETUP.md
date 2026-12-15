@@ -126,7 +126,33 @@ The first build downloads images and installs PHP extensions. Wait until
 `db` shows `healthy` and `web` shows `Up`. Check that the web port reads
 `127.0.0.1:8080->80/tcp`.
 
-Open [Acme Portal](http://127.0.0.1:8080/). The browser first asks for
+**Upgrading an earlier copy?** Replace `docker/vulnlab.conf` with the
+updated file from the public project, keeping your local passwords. From
+the project folder, run `docker compose up -d --build web`. A restart alone
+keeps the old Apache configuration because the image contains that file.
+
+### Verify the browser password
+
+Before signing in, check that Apache rejects a request without credentials.
+Use your chosen port if you changed 8080.
+
+**Linux**
+
+```bash
+curl -sS -D - -o /dev/null http://127.0.0.1:8080/
+```
+
+**Windows PowerShell**
+
+```powershell
+curl.exe -sS -D - -o NUL http://127.0.0.1:8080/
+```
+
+Expect `401 Unauthorized` and a `WWW-Authenticate: Basic` header. If the
+portal loads without credentials, stop the web service with
+`docker compose stop web` and check that you rebuilt the updated image.
+
+Open [Acme Portal](http://127.0.0.1:8080/) in a fresh private window. The browser first asks for
 `team` and the password from step 4. Once the portal login page appears,
 the web service is reachable. The portal has its own application accounts.
 
